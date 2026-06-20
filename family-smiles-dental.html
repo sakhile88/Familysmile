@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Smiles Dental Care Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0099a8;--teal-dark:#007080;--teal-light:#e0f6f8;
+  --gold:#c8a040;--white:#ffffff;--off:#f8fdfe;
+  --text:#1a2e35;--muted:#5a7a82;--danger:#e04040;
+  --bg:#d4eef2;
+}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 60px;color:var(--text)}
+
+/* NAV TABS */
+.nav-tabs{display:flex;background:var(--teal-dark);width:100%;max-width:560px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,80,90,.25)}
+.nav-tab{flex:1;padding:13px 4px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;color:rgba(255,255,255,.65);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;text-transform:uppercase}
+.nav-tab.active{color:#fff;border-bottom-color:#7de8f0;background:rgba(255,255,255,.08)}
+.nav-tab:hover{color:#fff}
+
+/* PAGE SECTIONS */
+.page{display:none;width:100%;max-width:560px;flex-direction:column;align-items:center}
+.page.active{display:flex}
+
+/* ══════════════════════════════════════
+   CARD (shared shell)
+══════════════════════════════════════ */
+.card{background:var(--white);border-radius:18px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 12px 48px rgba(0,120,140,.22);margin:20px 16px 0}
+
+/* HEADER */
+.header{background:var(--white);padding:24px 24px 16px;text-align:center;border-bottom:4px solid var(--teal)}
+.logo-mark{display:inline-flex;align-items:center;gap:12px;margin-bottom:4px}
+.tooth-icon{width:52px;height:52px}
+.brand h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:.04em;color:var(--text);line-height:1.1}
+.brand .sub{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;color:var(--teal)}
+.brand .reg{font-size:.62rem;color:var(--muted);margin-top:1px}
+.doctors{font-family:'Montserrat',sans-serif;font-weight:600;font-size:.8rem;color:var(--teal-dark);margin-top:6px}
+
+/* BRANCHES */
+.branches{background:var(--off);padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;border-bottom:1px solid #d0eef2}
+.branch{font-size:.7rem;color:var(--text)}
+.branch strong{display:block;font-weight:700;color:var(--teal-dark);font-size:.71rem;margin-bottom:1px}
+.branch span{color:var(--muted)}
+
+/* WA BAR */
+.wa-bar{background:var(--teal);color:#fff;text-align:center;padding:9px 16px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:7px}
+
+/* SPECIAL BANNER */
+.special-banner{background:linear-gradient(135deg,#1a2e35 0%,#0a4a55 100%);color:#fff;padding:16px 22px 12px;position:relative;overflow:hidden}
+.special-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:110px;height:110px;background:rgba(0,153,168,.2);border-radius:50%}
+.special-banner .label{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.8rem;line-height:1;text-transform:uppercase}
+.special-banner .label span{color:var(--teal)}
+.special-banner .dates{font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;color:#a0d4da;margin-top:3px}
+.edit-dates-btn{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.65rem;padding:4px 9px;border-radius:20px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;display:none}
+.edit-dates-btn:hover{background:rgba(255,255,255,.22)}
+
+/* PRICE LIST */
+.price-section{padding:4px 0 6px}
+.price-row{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-bottom:1px solid #eaf6f8;transition:background .15s}
+.price-row:hover{background:var(--teal-light)}
+.price-row:last-child{border-bottom:none}
+.item-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.88rem;color:var(--text)}
+.item-desc{font-size:.67rem;color:var(--muted);margin-top:1px}
+.price-right{display:flex;align-items:center;gap:9px}
+.price-tag{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.05rem;color:var(--teal-dark);min-width:68px;text-align:right}
+.edit-btn{background:none;border:1.5px solid #cce8ec;border-radius:8px;cursor:pointer;padding:4px 7px;color:var(--teal);font-size:.68rem;font-family:'Montserrat',sans-serif;font-weight:600;transition:all .15s;display:none}
+.edit-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.admin-on .edit-btn{display:inline-block}
+.admin-on .edit-dates-btn{display:inline-block}
+
+.add-row{margin:0 22px 14px;display:none}
+.admin-on .add-row{display:block}
+.add-btn{width:100%;padding:9px;background:var(--teal-light);border:2px dashed var(--teal);border-radius:10px;color:var(--teal-dark);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .2s;letter-spacing:.04em}
+.add-btn:hover{background:#c0eaf0}
+
+/* FOOTER */
+.footer{background:var(--teal);color:#fff;text-align:center;padding:13px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.footer .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.2rem;display:flex;align-items:center;gap:7px}
+.footer .cash{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.76rem;letter-spacing:.18em;background:rgba(255,255,255,.18);padding:3px 14px;border-radius:20px;margin-top:2px}
+
+/* ADMIN TOGGLE */
+.admin-toggle{margin-top:14px;text-align:center}
+.admin-toggle button{background:none;border:1.5px solid var(--teal);color:var(--teal);border-radius:20px;padding:7px 20px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.76rem;cursor:pointer;letter-spacing:.05em;transition:all .2s}
+.admin-toggle button:hover,.admin-toggle button.active{background:var(--teal);color:#fff}
+.admin-note{font-size:.68rem;color:var(--muted);margin-top:5px}
+
+/* ══════════════════════════════════════
+   QUIZ PAGE
+══════════════════════════════════════ */
+.quiz-card{background:var(--white);border-radius:18px;width:calc(100% - 32px);max-width:520px;overflow:hidden;box-shadow:0 12px 48px rgba(0,120,140,.22);margin:20px 0 0}
+.quiz-header{background:linear-gradient(135deg,#0a4a55,#0099a8);padding:22px 22px 18px;color:#fff}
+.quiz-header h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.2rem}
+.quiz-header p{font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.5}
+.progress-bar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:14px;overflow:hidden}
+.progress-fill{height:100%;background:#7de8f0;border-radius:3px;transition:width .4s ease}
+.progress-label{font-size:.65rem;opacity:.7;margin-top:5px;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.06em}
+
+.quiz-body{padding:22px}
+.question-text{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);margin-bottom:14px;line-height:1.4}
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:2px solid #d0eef2;border-radius:11px;cursor:pointer;transition:all .18s;font-size:.85rem;color:var(--text)}
+.opt:hover{border-color:var(--teal);background:var(--teal-light)}
+.opt.selected{border-color:var(--teal);background:var(--teal-light);font-weight:600}
+.opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid #b0ccd0;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.opt.selected .opt-radio{border-color:var(--teal);background:var(--teal)}
+.opt.selected .opt-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+
+.quiz-nav{display:flex;gap:10px;margin-top:20px}
+.btn-prev{flex:0 0 auto;padding:11px 16px;background:#f0f5f6;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.8rem;color:var(--muted);cursor:pointer;transition:background .2s}
+.btn-prev:hover{background:#e0eef0}
+.btn-next{flex:1;padding:11px;background:var(--teal);border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;color:#fff;cursor:pointer;transition:background .2s}
+.btn-next:hover{background:var(--teal-dark)}
+.btn-next:disabled{background:#b0d8dc;cursor:not-allowed}
+
+/* QUIZ RESULT */
+.result-section{padding:24px 22px}
+.result-icon{font-size:2.8rem;margin-bottom:10px;text-align:center}
+.result-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.1rem;color:var(--teal-dark);text-align:center;margin-bottom:6px}
+.result-text{font-size:.82rem;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:20px}
+.concern-list{background:var(--teal-light);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+.concern-list h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.8rem;color:var(--teal-dark);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.concern-item{display:flex;align-items:flex-start;gap:8px;font-size:.8rem;color:var(--text);margin-bottom:5px}
+.concern-item:last-child{margin-bottom:0}
+.concern-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:5px}
+.btn-book{width:100%;padding:13px;background:var(--teal);border:none;border-radius:12px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.95rem;color:#fff;cursor:pointer;letter-spacing:.04em;transition:background .2s}
+.btn-book:hover{background:var(--teal-dark)}
+.btn-retake{width:100%;padding:10px;background:none;border:1.5px solid #cce8ec;border-radius:12px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.82rem;color:var(--muted);cursor:pointer;margin-top:8px;transition:background .2s}
+.btn-retake:hover{background:var(--off)}
+
+/* ══════════════════════════════════════
+   APPOINTMENT PAGE
+══════════════════════════════════════ */
+.appt-card{background:var(--white);border-radius:18px;width:calc(100% - 32px);max-width:520px;overflow:hidden;box-shadow:0 12px 48px rgba(0,120,140,.22);margin:20px 0 0}
+.appt-header{background:linear-gradient(135deg,#1a2e35,#0a4a55);padding:22px 22px 18px;color:#fff}
+.appt-header h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.15rem}
+.appt-header p{font-size:.78rem;opacity:.82;margin-top:4px;line-height:1.5}
+.appt-body{padding:20px 22px}
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.field-group input,.field-group select,.field-group textarea{width:100%;border:1.5px solid #c8e8ec;border-radius:10px;padding:10px 13px;font-family:'Open Sans',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s;background:#fff}
+.field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--teal)}
+.field-group textarea{resize:vertical;min-height:72px}
+
+/* PHOTO UPLOAD */
+#photoInput{display:none}
+.upload-label{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #b0d8dc;border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;transition:all .2s;background:#f8fdfe;-webkit-tap-highlight-color:transparent}
+.upload-label:hover,.upload-label:active{border-color:var(--teal);background:var(--teal-light)}
+.upload-icon{font-size:2rem;margin-bottom:6px;pointer-events:none}
+.upload-text{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.8rem;color:var(--teal-dark);pointer-events:none}
+.upload-sub{font-size:.68rem;color:var(--muted);margin-top:3px;pointer-events:none}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.preview-thumb{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:#e8f4f6}
+.preview-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.preview-thumb .rm-btn{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+/* Photo send instruction box */
+.photo-send-box{display:none;background:#fffbe6;border:1.5px solid #f0c040;border-radius:12px;padding:14px 16px;margin-top:12px}
+.photo-send-box.visible{display:block}
+.photo-send-box h4{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.78rem;color:#7a5a00;margin-bottom:6px}
+.photo-send-box ol{padding-left:18px;font-size:.75rem;color:#6a4e00;line-height:1.7}
+.photo-send-box .thumb-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.photo-send-box .s-thumb{width:54px;height:54px;border-radius:7px;object-fit:cover;border:2px solid #f0c040}
+
+.branch-select-info{font-size:.72rem;color:var(--muted);margin-top:5px}
+.btn-whatsapp{width:100%;padding:13px;background:#25D366;border:none;border-radius:12px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.95rem;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.03em;transition:background .2s;margin-top:6px}
+.btn-whatsapp:hover{background:#1db954}
+.appt-note{font-size:.7rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+
+/* ══════════════════════════════════════
+   MODALS
+══════════════════════════════════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:26px 22px 22px;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.95rem;color:var(--teal-dark);margin-bottom:14px}
+.modal label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:4px;margin-top:11px;text-transform:uppercase;letter-spacing:.06em}
+.modal input{width:100%;border:1.5px solid #c8e8ec;border-radius:8px;padding:9px 12px;font-family:'Open Sans',sans-serif;font-size:.88rem;outline:none;color:var(--text);transition:border-color .2s}
+.modal input:focus{border-color:var(--teal)}
+.modal-actions{display:flex;gap:9px;margin-top:18px}
+.btn-save{flex:1;background:var(--teal);color:#fff;border:none;border-radius:9px;padding:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.83rem;cursor:pointer;transition:background .2s}
+.btn-save:hover{background:var(--teal-dark)}
+.btn-cancel{flex:1;background:#f0f0f0;color:var(--muted);border:none;border-radius:9px;padding:10px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.83rem;cursor:pointer}
+.btn-delete{background:#fff0f0;color:var(--danger);border:1.5px solid #fcc;border-radius:9px;padding:9px 14px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.83rem;cursor:pointer;margin-top:7px;width:100%;transition:background .2s}
+.btn-delete:hover{background:#ffe8e8}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--teal-dark);color:#fff;padding:11px 22px;border-radius:30px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.8rem;opacity:0;transition:all .35s;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media(max-width:400px){
+  .branches{grid-template-columns:1fr}
+  .brand h1{font-size:1.1rem}
+  .special-banner .label{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-tabs" role="tablist">
+  <div class="nav-tab active" onclick="showPage('prices')" id="tab-prices">💰 Prices</div>
+  <div class="nav-tab" onclick="showPage('quiz')" id="tab-quiz">🦷 Dental Quiz</div>
+  <div class="nav-tab" onclick="showPage('appt')" id="tab-appt">📅 Appointment</div>
+</nav>
+
+<!-- ══ PAGE 1: PRICES ══ -->
+<section class="page active" id="page-prices">
+<div class="card" id="priceCard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-mark">
+      <svg class="tooth-icon" viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="28" r="27" fill="#e0f6f8" stroke="#0099a8" stroke-width="1.5"/>
+        <path d="M18 22 C18 15 22 11 28 11 C34 11 38 15 38 22 C38 27 36 30 35 35 C34 39 33 45 31 45 C29 45 28 40 28 37 C28 40 27 45 25 45 C23 45 22 39 21 35 C20 30 18 27 18 22Z" fill="white" stroke="#0099a8" stroke-width="2"/>
+        <circle cx="22" cy="7" r="2.5" fill="#0099a8"/>
+        <circle cx="34" cy="7" r="2.5" fill="#0099a8"/>
+        <path d="M19.5 9.5 Q22 12 24.5 9.5" stroke="#0099a8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M31.5 9.5 Q34 12 36.5 9.5" stroke="#0099a8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="brand">
+        <h1>FAMILY SMILES<br>DENTAL CARE INC.</h1>
+        <div class="sub">Excellence in Dental Care</div>
+        <div class="reg">Pr No: 0959936</div>
+      </div>
+    </div>
+    <div class="doctors">Dr MLS Shandu &amp; IK Mzimela</div>
+  </div>
+
+  <!-- BRANCHES -->
+  <div class="branches">
+    <div class="branch"><strong>Howick</strong>27 Harvard Road<br><span>033 330 3845</span></div>
+    <div class="branch"><strong>Nkandla Ithala Centre</strong>Dr Ngobeses Surgery<br><span>035 833 0039</span></div>
+    <div class="branch"><strong>Empangeni (Estation)</strong>31 Tanner Street<br><span>035 787 0095</span></div>
+    <div class="branch"><strong>Empangeni (Ngakwa)</strong>10 Byrne Street<br><span>035 772 2635</span></div>
+    <div class="branch"><strong>Uitval</strong>Shop 18, Boxer Centre<br><span>034 261 1015</span></div>
+    <div class="branch"><strong>Nquthu</strong>35 Nquthu Plaza<br><span>034 271 0040</span></div>
+    <div class="branch"><strong>Bergville</strong>Shop 3 Bergville Mall<br><span>036 448 1495</span></div>
+    <div class="branch"><strong>Dundee</strong>60 Union Street<br><span>034 212 4600</span></div>
+    <div class="branch"><strong>Ezakheni</strong>18 Shaka Street<br><span>036 636 1013</span></div>
+    <div class="branch"><strong>Ladysmith</strong>271 Murchison Street<br><span>036 631 2626</span></div>
+  </div>
+
+  <!-- WHATSAPP BAR -->
+  <div class="wa-bar">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.523 5.843L.057 23.476l5.824-1.527A11.951 11.951 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.574-.507-5.062-1.388l-.362-.215-3.754.984.999-3.664-.236-.376A9.964 9.964 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    WhatsApp: 079 305 5946
+  </div>
+
+  <!-- SPECIAL BANNER -->
+  <div class="special-banner">
+    <div class="label"><span>WINTER</span> SPECIAL</div>
+    <div class="dates" id="special-dates">from 1 June – 31 July 2026</div>
+    <button class="edit-dates-btn" id="editDatesBtn" onclick="openDatesModal()">✏ Edit Dates</button>
+  </div>
+
+  <!-- PRICE LIST -->
+  <div class="price-section" id="priceList"></div>
+  <div class="add-row"><button class="add-btn" onclick="openAddModal()">＋ Add New Item</button></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="num">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.523 5.843L.057 23.476l5.824-1.527A11.951 11.951 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.574-.507-5.062-1.388l-.362-.215-3.754.984.999-3.664-.236-.376A9.964 9.964 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      079 305 5946
+    </div>
+    <div class="cash">CASH ONLY</div>
+  </div>
+</div>
+
+<!-- ADMIN TOGGLE -->
+<div class="admin-toggle">
+  <button id="adminBtn" onclick="toggleAdmin()">🔐 Admin Mode</button>
+  <div class="admin-note" id="adminNote">Enable to edit prices, add or remove items</div>
+</div>
+</section>
+
+<!-- ══ PAGE 2: QUIZ ══ -->
+<section class="page" id="page-quiz">
+<div class="quiz-card">
+  <div class="quiz-header">
+    <h2>🦷 Dental Health Quiz</h2>
+    <p>Answer a few quick questions so our doctors can better understand your dental needs before your visit.</p>
+    <div class="progress-bar"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+    <div class="progress-label" id="quizProgressLabel">Question 1 of 8</div>
+  </div>
+
+  <!-- QUIZ QUESTIONS -->
+  <div class="quiz-body" id="quizBody"></div>
+
+  <!-- RESULT -->
+  <div class="result-section" id="quizResult" style="display:none">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-text" id="resultText"></div>
+    <div class="concern-list" id="concernList" style="display:none">
+      <h4>Areas to discuss with your doctor</h4>
+      <div id="concernItems"></div>
+    </div>
+    <button class="btn-book" onclick="goBook()">📅 Book Appointment via WhatsApp</button>
+    <button class="btn-retake" onclick="retakeQuiz()">↩ Retake Quiz</button>
+  </div>
+</div>
+</section>
+
+<!-- ══ PAGE 3: APPOINTMENT ══ -->
+<section class="page" id="page-appt">
+<div class="appt-card">
+  <div class="appt-header">
+    <h2>📅 Book an Appointment</h2>
+    <p>Fill in your details, upload photos of your teeth if needed, and we'll send your request directly to the doctor on WhatsApp.</p>
+  </div>
+  <div class="appt-body">
+
+    <div class="field-group">
+      <label>Full Name</label>
+      <input type="text" id="apptName" placeholder="Your full name">
+    </div>
+
+    <div class="field-group">
+      <label>Phone Number</label>
+      <input type="tel" id="apptPhone" placeholder="e.g. 082 123 4567">
+    </div>
+
+    <div class="field-group">
+      <label>Preferred Branch</label>
+      <select id="apptBranch">
+        <option value="">-- Select a branch --</option>
+        <option value="Howick – 27 Harvard Road (033 330 3845)">Howick</option>
+        <option value="Empangeni Estation – 31 Tanner Street (035 787 0095)">Empangeni (Estation)</option>
+        <option value="Empangeni Ngakwa Biyela – 10 Byrne Street (035 772 2635)">Empangeni (Ngakwa Biyela)</option>
+        <option value="Nkandla Ithala Centre (035 833 0039)">Nkandla</option>
+        <option value="Uitval – Shop 18 Boxer Centre (034 261 1015)">Uitval</option>
+        <option value="Nquthu – 35 Nquthu Plaza (034 271 0040)">Nquthu</option>
+        <option value="Bergville Mall – Shop 3 (036 448 1495)">Bergville</option>
+        <option value="Dundee – 60 Union Street (034 212 4600)">Dundee</option>
+        <option value="Ezakheni – 18 Shaka Street (036 636 1013)">Ezakheni</option>
+        <option value="Ladysmith – 271 Murchison Street (036 631 2626)">Ladysmith</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Preferred Date</label>
+      <input type="date" id="apptDate">
+    </div>
+
+    <div class="field-group">
+      <label>Type of Service</label>
+      <select id="apptService">
+        <option value="">-- Select service --</option>
+        <option>General Checkup</option>
+        <option>Star Cap (R600)</option>
+        <option>Half Cap (R600)</option>
+        <option>L Cap (R600)</option>
+        <option>U Cap (R600)</option>
+        <option>Full Cap (R700)</option>
+        <option>T Cap (R800)</option>
+        <option>W Cap (R1000)</option>
+        <option>Grillz (R6000)</option>
+        <option>Other / Not Sure</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Describe Your Concern (optional)</label>
+      <textarea id="apptNotes" placeholder="e.g. I have tooth pain on the upper left side, or I'd like to know about grillz options..."></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Upload Photos of Your Teeth (optional)</label>
+      <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotos(event)">
+      <label for="photoInput" class="upload-label">
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">Tap here to choose photos</div>
+        <div class="upload-sub">Camera, gallery or files — any photo of your teeth or concern area</div>
+      </label>
+      <div class="preview-grid" id="previewGrid"></div>
+      <div class="photo-send-box" id="photoSendBox">
+        <h4>📤 How to send your photos to the doctor</h4>
+        <ol>
+          <li>Tap <strong>"Send on WhatsApp"</strong> below — WhatsApp will open with your details.</li>
+          <li>In the WhatsApp chat, tap the <strong>📎 attachment icon</strong> and choose your photos from gallery.</li>
+          <li>Send the photos — the doctor receives them alongside your booking request.</li>
+        </ol>
+        <div class="thumb-row" id="sendThumbRow"></div>
+      </div>
+    </div>
+
+    <button class="btn-whatsapp" onclick="sendToWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.523 5.843L.057 23.476l5.824-1.527A11.951 11.951 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.574-.507-5.062-1.388l-.362-.215-3.754.984.999-3.664-.236-.376A9.964 9.964 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Send Appointment Request on WhatsApp
+    </button>
+    <p class="appt-note">⚠️ After WhatsApp opens, also send your uploaded photos via the WhatsApp attachment (📎) in the same chat.</p>
+  </div>
+</div>
+</section>
+
+<!-- ══ MODALS ══ -->
+<div class="overlay" id="editModal">
+  <div class="modal">
+    <h3 id="modalTitle">Edit Item</h3>
+    <label>Item Name</label>
+    <input type="text" id="editName" placeholder="e.g. Star">
+    <label>Description (optional)</label>
+    <input type="text" id="editDesc" placeholder="e.g. Single star cap">
+    <label>Price (Rands)</label>
+    <input type="number" id="editPrice" placeholder="e.g. 600">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveItem()">Save</button>
+    </div>
+    <button class="btn-delete" id="deleteBtn" onclick="deleteItem()">🗑 Remove This Item</button>
+  </div>
+</div>
+
+<div class="overlay" id="datesModal">
+  <div class="modal">
+    <h3>Edit Special Period</h3>
+    <label>Special Dates Text</label>
+    <input type="text" id="datesInput" placeholder="e.g. from 1 June – 31 July 2026">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeDatesModal()">Cancel</button>
+      <button class="btn-save" onclick="saveDates()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// ══════════════════════════════════════
+// PRICES
+// ══════════════════════════════════════
+let items = [
+  {id:1,name:'Star',desc:'Single star cap',price:600},
+  {id:2,name:'Half',desc:'Half set cap',price:600},
+  {id:3,name:'L',desc:'L-shape cap',price:600},
+  {id:4,name:'U',desc:'U-shape cap',price:600},
+  {id:5,name:'Full',desc:'Full set cap',price:700},
+  {id:6,name:'T',desc:'T-shape cap',price:800},
+  {id:7,name:'W',desc:'W-shape cap',price:1000},
+  {id:8,name:'Grillz',desc:'Full gold grillz set',price:6000},
+];
+let adminMode = false, editingId = null, nextId = 9;
+
+try {
+  const s = localStorage.getItem('fs_items'); if(s) items = JSON.parse(s);
+  const n = localStorage.getItem('fs_next'); if(n) nextId = +n;
+  const d = localStorage.getItem('fs_dates'); if(d) document.getElementById('special-dates').textContent = d;
+} catch(e){}
+
+function saveData(){ try{ localStorage.setItem('fs_items',JSON.stringify(items)); localStorage.setItem('fs_next',nextId); }catch(e){} }
+function fmt(n){ return 'R' + Number(n).toLocaleString('en-ZA'); }
+
+function renderPrices(){
+  const list = document.getElementById('priceList');
+  list.innerHTML = items.map(item=>`
+    <div class="price-row">
+      <div>
+        <div class="item-name">${item.name}</div>
+        ${item.desc?`<div class="item-desc">${item.desc}</div>`:''}
+      </div>
+      <div class="price-right">
+        <div class="price-tag">${fmt(item.price)}</div>
+        <button class="edit-btn" onclick="openEdit(${item.id})">✏ Edit</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleAdmin(){
+  adminMode = !adminMode;
+  document.getElementById('priceCard').classList.toggle('admin-on', adminMode);
+  document.getElementById('adminBtn').classList.toggle('active', adminMode);
+  document.getElementById('adminBtn').textContent = adminMode ? '🔓 Exit Admin' : '🔐 Admin Mode';
+  document.getElementById('adminNote').textContent = adminMode ? 'Admin mode ON — tap ✏ Edit on any price to change it' : 'Enable to edit prices, add or remove items';
+}
+
+function openEdit(id){
+  editingId = id;
+  const item = items.find(i=>i.id===id);
+  document.getElementById('modalTitle').textContent = 'Edit: ' + item.name;
+  document.getElementById('editName').value = item.name;
+  document.getElementById('editDesc').value = item.desc||'';
+  document.getElementById('editPrice').value = item.price;
+  document.getElementById('deleteBtn').style.display = 'block';
+  document.getElementById('editModal').classList.add('open');
+}
+function openAddModal(){
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'Add New Item';
+  document.getElementById('editName').value='';
+  document.getElementById('editDesc').value='';
+  document.getElementById('editPrice').value='';
+  document.getElementById('deleteBtn').style.display='none';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('editModal').classList.remove('open'); }
+function saveItem(){
+  const name=document.getElementById('editName').value.trim();
+  const desc=document.getElementById('editDesc').value.trim();
+  const price=parseFloat(document.getElementById('editPrice').value);
+  if(!name||isNaN(price)){showToast('Please enter a name and price');return;}
+  if(editingId!==null){ const it=items.find(i=>i.id===editingId); it.name=name;it.desc=desc;it.price=price; }
+  else { items.push({id:nextId++,name,desc,price}); }
+  saveData(); closeModal(); renderPrices(); showToast('✅ Saved!');
+}
+function deleteItem(){
+  if(!confirm('Remove this item?'))return;
+  items=items.filter(i=>i.id!==editingId);
+  saveData(); closeModal(); renderPrices(); showToast('🗑 Item removed');
+}
+function openDatesModal(){ document.getElementById('datesInput').value=document.getElementById('special-dates').textContent; document.getElementById('datesModal').classList.add('open'); }
+function closeDatesModal(){ document.getElementById('datesModal').classList.remove('open'); }
+function saveDates(){
+  const v=document.getElementById('datesInput').value.trim();
+  if(v){ document.getElementById('special-dates').textContent=v; try{localStorage.setItem('fs_dates',v);}catch(e){} }
+  closeDatesModal(); showToast('✅ Dates updated');
+}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+// ══════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════
+const QUESTIONS = [
+  { q: "How often do you experience tooth pain or sensitivity?",
+    opts: ["Never","Occasionally (once a month or less)","Regularly (weekly)","Almost daily"], scores:[0,1,2,3], concern:"Tooth pain / sensitivity" },
+  { q: "Do your gums bleed when you brush or floss?",
+    opts: ["Never","Sometimes","Often","Every time I brush"], scores:[0,1,2,3], concern:"Gum health / bleeding gums" },
+  { q: "When did you last visit a dentist?",
+    opts: ["Less than 6 months ago","6–12 months ago","1–2 years ago","More than 2 years ago"], scores:[0,1,2,3], concern:"Overdue dental checkup" },
+  { q: "Do you have any loose, cracked, or missing teeth?",
+    opts: ["No, all my teeth feel fine","One small chip or crack","One or more loose teeth","Missing one or more teeth"], scores:[0,1,2,3], concern:"Damaged or missing teeth" },
+  { q: "Do you notice bad breath even after brushing?",
+    opts: ["No","Occasionally","Often","Most of the time"], scores:[0,1,2,3], concern:"Persistent bad breath" },
+  { q: "Are you interested in cosmetic dental work?",
+    opts: ["No, just general care","Maybe in the future","Yes, I'd like whiter teeth","Yes, I'm interested in caps or grillz"], scores:[0,0,1,2], concern:"Cosmetic / cap interest" },
+  { q: "Do you experience jaw pain, clicking, or difficulty chewing?",
+    opts: ["Never","Rarely","Sometimes","Often"], scores:[0,1,2,3], concern:"Jaw / bite issues" },
+  { q: "How would you describe your current brushing routine?",
+    opts: ["Twice a day with flossing","Once a day","Every few days","Irregular"], scores:[0,1,2,3], concern:"Oral hygiene routine" },
+];
+
+let quizAnswers = [];
+let currentQ = 0;
+
+function renderQuiz(){
+  const body = document.getElementById('quizBody');
+  document.getElementById('quizResult').style.display = 'none';
+  body.style.display = 'block';
+  const q = QUESTIONS[currentQ];
+  const pct = Math.round(((currentQ)/QUESTIONS.length)*100);
+  document.getElementById('quizProgress').style.width = pct + '%';
+  document.getElementById('quizProgressLabel').textContent = `Question ${currentQ+1} of ${QUESTIONS.length}`;
+  body.innerHTML = `
+    <div class="question-text">${q.q}</div>
+    <div class="options">
+      ${q.opts.map((o,i)=>`
+        <div class="opt ${quizAnswers[currentQ]===i?'selected':''}" onclick="selectOpt(${i})">
+          <div class="opt-radio"></div>
+          <span>${o}</span>
+        </div>`).join('')}
+    </div>
+    <div class="quiz-nav">
+      ${currentQ>0?`<button class="btn-prev" onclick="prevQ()">← Back</button>`:''}
+      <button class="btn-next" id="nextBtn" onclick="nextQ()" ${quizAnswers[currentQ]===undefined?'disabled':''}>
+        ${currentQ===QUESTIONS.length-1?'See My Results →':'Next →'}
+      </button>
+    </div>`;
+}
+
+function selectOpt(i){
+  quizAnswers[currentQ] = i;
+  renderQuiz();
+}
+function nextQ(){
+  if(quizAnswers[currentQ]===undefined)return;
+  if(currentQ<QUESTIONS.length-1){ currentQ++; renderQuiz(); }
+  else showResult();
+}
+function prevQ(){ if(currentQ>0){ currentQ--; renderQuiz(); } }
+
+function showResult(){
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('quizProgress').style.width='100%';
+  document.getElementById('quizProgressLabel').textContent='Complete!';
+  const res = document.getElementById('quizResult');
+  res.style.display='block';
+  let total = quizAnswers.reduce((s,a,i)=>s+QUESTIONS[i].scores[a],0);
+  let concerns = QUESTIONS.map((q,i)=>quizAnswers[i]>=2?q.concern:null).filter(Boolean);
+
+  let icon,title,text;
+  if(total<=4){ icon='😁'; title='Your teeth look healthy!'; text='Based on your answers, your dental health seems to be in good shape. A routine checkup is still recommended every 6 months to keep it that way.'; }
+  else if(total<=10){ icon='😊'; title='A checkup would be beneficial'; text='You have some areas worth discussing with the doctor. Nothing urgent, but booking a checkup soon will help catch anything early and keep your smile bright.'; }
+  else if(total<=17){ icon='😐'; title='Please book an appointment soon'; text='Your answers indicate some dental concerns that a doctor should assess. We recommend booking an appointment at your nearest branch as soon as possible.'; }
+  else { icon='😟'; title='Urgent care may be needed'; text='Based on your answers, you may need prompt dental attention. Please contact our team via WhatsApp to arrange a priority appointment.'; }
+
+  document.getElementById('resultIcon').textContent = icon;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultText').textContent = text;
+
+  const cl = document.getElementById('concernList');
+  const ci = document.getElementById('concernItems');
+  if(concerns.length){ cl.style.display='block'; ci.innerHTML=concerns.map(c=>`<div class="concern-item"><div class="concern-dot"></div>${c}</div>`).join(''); }
+  else { cl.style.display='none'; }
+
+  // Store quiz summary for appointment booking
+  window._quizSummary = `Quiz result: ${title}\nConcerns: ${concerns.length?concerns.join(', '):'None flagged'}`;
+}
+
+function retakeQuiz(){ quizAnswers=[]; currentQ=0; renderQuiz(); }
+function goBook(){ showPage('appt'); }
+
+// ══════════════════════════════════════
+// APPOINTMENT + WHATSAPP
+// ══════════════════════════════════════
+let uploadedPhotos = [];
+
+function handlePhotos(e){
+  const files = Array.from(e.target.files);
+  if(!files.length) return;
+  let loaded = 0;
+  files.forEach(file=>{
+    // Validate it's an image
+    if(!file.type.startsWith('image/')){ showToast('Please select image files only'); return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      uploadedPhotos.push({name: file.name, url: ev.target.result});
+      loaded++;
+      if(loaded === files.length) renderPreviews();
+    };
+    reader.onerror = () => { showToast('Could not read file: ' + file.name); };
+    reader.readAsDataURL(file);
+  });
+  // Reset so same file can be re-selected
+  e.target.value = '';
+}
+
+function renderPreviews(){
+  const grid = document.getElementById('previewGrid');
+  const box  = document.getElementById('photoSendBox');
+  const row  = document.getElementById('sendThumbRow');
+
+  if(!uploadedPhotos.length){
+    grid.innerHTML = '';
+    box.classList.remove('visible');
+    return;
+  }
+
+  // Main preview grid
+  grid.innerHTML = uploadedPhotos.map((p,i)=>`
+    <div class="preview-thumb">
+      <img src="${p.url}" alt="Photo ${i+1}">
+      <button class="rm-btn" onclick="removePhoto(${i})" type="button">✕</button>
+    </div>`).join('');
+
+  // Instruction box with thumbnails
+  box.classList.add('visible');
+  row.innerHTML = uploadedPhotos.map(p=>`<img class="s-thumb" src="${p.url}" alt="">`).join('');
+
+  showToast('✅ ' + uploadedPhotos.length + ' photo(s) ready — see send instructions below');
+}
+
+function removePhoto(i){
+  uploadedPhotos.splice(i,1);
+  renderPreviews();
+}
+
+function sendToWhatsApp(){
+  const name    = document.getElementById('apptName').value.trim();
+  const phone   = document.getElementById('apptPhone').value.trim();
+  const branch  = document.getElementById('apptBranch').value;
+  const date    = document.getElementById('apptDate').value;
+  const service = document.getElementById('apptService').value;
+  const notes   = document.getElementById('apptNotes').value.trim();
+
+  if(!name)  { showToast('⚠️ Please enter your name'); return; }
+  if(!phone) { showToast('⚠️ Please enter your phone number'); return; }
+  if(!branch){ showToast('⚠️ Please select a branch'); return; }
+
+  let msg = '*Family Smiles Dental – Appointment Request* 🦷\n\n';
+  msg += '👤 *Name:* ' + name + '\n';
+  msg += '📞 *Phone:* ' + phone + '\n';
+  msg += '📍 *Branch:* ' + branch + '\n';
+  msg += '📅 *Preferred Date:* ' + (date ? date : 'Flexible') + '\n';
+  msg += '🔧 *Service:* ' + (service || 'General / Not sure yet') + '\n';
+  if(notes) msg += '📝 *Notes:* ' + notes + '\n';
+  if(window._quizSummary) msg += '\n📋 *Pre-visit Quiz:*\n' + window._quizSummary + '\n';
+  if(uploadedPhotos.length) msg += '\n📷 *Photos:* ' + uploadedPhotos.length + ' photo(s) are being sent separately in this chat.\n';
+  msg += '\n_Sent via Family Smiles Booking System_';
+
+  const wa = 'https://wa.me/27793055946?text=' + encodeURIComponent(msg);
+  window.open(wa, '_blank');
+
+  if(uploadedPhotos.length){
+    // Scroll to instruction box so user sees how to send photos
+    setTimeout(()=>{
+      document.getElementById('photoSendBox').scrollIntoView({behavior:'smooth', block:'center'});
+      showToast('📷 Now send your photos in the WhatsApp chat!');
+    }, 600);
+  }
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// INIT
+renderPrices();
+renderQuiz();
+</script>
+</body>
+</html>
